@@ -39,7 +39,8 @@ RUN set -eux; \
 		--with github.com/caddyserver/nginx-adapter@v0.0.7 \
 		--with github.com/caddy-dns/cloudflare@v0.2.4 \
 		--with github.com/corazawaf/coraza-caddy/v2@v2.6.1 \
-		--with github.com/mholt/caddy-l4@v0.1.2
+		--with github.com/mholt/caddy-l4@v0.1.2 \
+		--with github.com/WeidiDeng/caddy-cloudflare-ip
 
 FROM alpine:3.23
 ARG CADDY_VERSION=v2.11.7
