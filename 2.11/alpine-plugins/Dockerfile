@@ -9,7 +9,7 @@
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine3.24 AS builder
 ARG TARGETOS
 ARG TARGETARCH
-ARG CADDY_VERSION=v2.11.7
+ARG CADDY_VERSION=v2.11.9
 
 RUN apk add --no-cache ca-certificates git
 
@@ -42,9 +42,10 @@ RUN set -eux; \
 		--with github.com/mholt/caddy-l4@v0.1.2 \
 		--with github.com/WeidiDeng/caddy-cloudflare-ip
 
-FROM alpine:3.23
-ARG CADDY_VERSION=v2.11.7
+FROM alpine:3.24
+ARG CADDY_VERSION=v2.11.9
 ARG DIST_COMMIT=33ae08ff08d168572df2956ed14fbc4949880d94
+ENV CADDY_VERSION=${CADDY_VERSION}
 
 RUN apk add --no-cache \
 	ca-certificates \
